@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Job Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Simple job portal frontend demo" />
+</head>
+<body>
+  <!-- SVG icons -->
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="icon-logo" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2L2 7v7c0 5 4 9 10 9s10-4 10-9V7l-10-5z"/></symbol>
+    <symbol id="icon-save" viewBox="0 0 24 24"><path fill="currentColor" d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z"/></symbol>
+    <symbol id="icon-apply" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l4 4H8l4-4zm6 6v12H6V8h12z"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M2 6v12h20V6l-10 7L2 6z"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><path fill="currentColor" d="M11 9h2V7h-2v2zm0 8h2v-6h-2v6zm1-16C6.48 1 2 5.48 2 11s4.48 10 10 10 10-4.48 10-10S17.52 1 12 1z"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo"><svg class="icon" aria-hidden="true"><use href="#icon-logo"></use></svg> Job Portal</h1>
+      <div class="header-right">
+        <div class="search-bar">
+        <input id="searchInput" placeholder="Search jobs (title, company, skills)" />
+        <select id="locationFilter">
+          <option value="">All locations</option>
+          <option value="Remote">Remote</option>
+          <option value="New York">New York</option>
+          <option value="San Francisco">San Francisco</option>
+          <option value="London">London</option>
+        </select>
+        <select id="typeFilter">
+          <option value="">All types</option>
+          <option value="Full-time">Full-time</option>
+          <option value="Part-time">Part-time</option>
+          <option value="Contract">Contract</option>
+        </select>
+        <button id="searchBtn">Search</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button id="aboutBtn" class="saved-btn" aria-haspopup="dialog"><svg class="icon"><use href="#icon-info"></use></svg> About</button>
+          <button id="contactBtn" class="saved-btn" aria-haspopup="dialog"><svg class="icon"><use href="#icon-mail"></use></svg> Contact</button>
+          <button id="savedBtn" class="saved-btn" aria-haspopup="dialog">Saved (0)</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <p id="resultsCount">Showing 0 jobs</p>
+    </section>
+
+    <section id="jobsList" class="jobs-grid" aria-live="polite"></section>
+  </main>
+
+  <!-- Job details modal -->
+  <div id="jobModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button class="close" id="closeModal" aria-label="Close">×</button>
+      <div id="jobDetails"></div>
+      <form id="applyForm" class="apply-form">
+        <h3>Apply for this job</h3>
+        <input id="appName" placeholder="Your name" required />
+        <input id="appEmail" type="email" placeholder="Email" required />
+        <textarea id="appMessage" placeholder="Brief message (optional)"></textarea>
+        <button type="submit">Send application</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Saved / Applied modal -->
+  <div id="savedModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button class="close" id="closeSaved" aria-label="Close">×</button>
+      <h2>Saved & Applied Jobs</h2>
+      <div id="savedContent"></div>
+    </div>
+  </div>
+
+  <!-- About modal -->
+  <div id="aboutModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button class="close" id="closeAbout" aria-label="Close">×</button>
+      <h2>About Us</h2>
+      <p>This Job Portal is a frontend demo built to showcase a responsive job listings UI, search and filters, and client-side saved/applied features. No backend is included.</p>
+      <p>Built with HTML, CSS and vanilla JavaScript. You can extend it to connect to a real API, add authentication, and more.</p>
+    </div>
+  </div>
+
+  <!-- Contact modal -->
+  <div id="contactModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button class="close" id="closeContact" aria-label="Close">×</button>
+      <h2>Contact Us</h2>
+      <form id="contactForm" class="apply-form">
+        <input id="contactName" placeholder="Your name" required />
+        <input id="contactEmail" type="email" placeholder="Email" required />
+        <textarea id="contactMessage" placeholder="Message" required></textarea>
+        <button type="submit">Send message</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">© 2026 Job Portal — Frontend demo</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
